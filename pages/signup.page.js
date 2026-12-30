@@ -38,5 +38,10 @@ export class SignupPage {
     this.deleteAccountLink = page.getByRole('link', {
       name: 'Delete Account',
     });
+
+    // Login form locators
+    this.loginEmailInput = page.locator('[data-qa="login-email"]');
+    this.loginPasswordInput = page.locator('[data-qa="login-password"]');
+    this.loginButton = page.locator('[data-qa="login-button"]');
   }
 }

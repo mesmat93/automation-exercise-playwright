@@ -1,28 +1,15 @@
-import { expect } from '@playwright/test';
-
 export class HomePage {
   constructor(page) {
     this.page = page;
 
+    // Homepage locators
     this.signupLoginLink = page.getByRole('link', {
       name: 'Signup / Login',
     });
 
+    // Cookie consent locator
     this.consentButton = page.getByRole('button', {
       name: 'Consent',
     });
-  }
-
-  async navigate() {
-    await this.page.goto('https://automationexercise.com/');
-    await expect(this.page).toHaveTitle(/Automation Exercise/);
-  }
-
-  async acceptCookies() {
-    await this.consentButton.click();
-  }
-
-  async openSignupLogin() {
-    await this.signupLoginLink.click();
   }
 }
