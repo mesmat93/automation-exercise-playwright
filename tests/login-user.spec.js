@@ -46,9 +46,11 @@ test('Test Case 2: Login User with correct email and password', async ({ page })
   // 12. Verify that user is logged in
   await expect(page.getByText('Logged in as')).toBeVisible();
 
-  // 13. Click Logout
-  await page.getByRole('link', { name: 'Logout' }).click();
+  // 13. Click Delete Account
+  await page.getByRole('link', { name: 'Delete Account' }).click();
 
-  // 14. Verify that user is logged out
-  await expect(page.getByText('Login to your account')).toBeVisible();
+  // 14. Verify that account is deleted
+  await expect(page.getByText('Account Deleted!')).toBeVisible();
+
+  
 });
